@@ -1,116 +1,84 @@
-# Génératrice d'éolienne surveillée par Arduino : boîtier SolidWorks, câblage et programme
+# Wind turbine generator monitored by an Arduino: SolidWorks enclosure, wiring and program
 
-🇫🇷 [Français](#français) · 🇬🇧 [English](#english)
+**▶ Web demo:** https://valentin-auger-laboratoire.github.io/portfolio/demos/eolienne/
+The 2024 and 2026 setups side by side on the same wind: oscilloscope, relays, serial monitors and power.
 
-**▶ Démo web / Web demo :** https://valentin-auger-laboratoire.github.io/portfolio/demos/eolienne/
-Les montages 2024 et 2026 côte à côte sur le même vent : oscilloscope, relais, moniteurs série et puissance. / The 2024 and 2026 setups side by side on the same wind: oscilloscope, relays, serial monitors and power.
+![Enclosure: relay and breadboard positioned in SolidWorks](images/02-relais-mise-en-position-1.png)
 
-![Boîtier : relais et breadboard mis en position dans SolidWorks](images/02-relais-mise-en-position-1.png)
+## The need
+Personal project during **CPGE TSI** (French preparatory class, July 2024), about wind energy. The idea: a small wind turbine drives a magnet-and-coil generator, an Arduino **measures the voltage produced**, and when it is high enough it **closes a relay** that lights an LED. The LED shows that the turbine produces enough energy. The whole setup, board, relay and breadboard, fits in **an enclosure** designed in SolidWorks.
 
----
+## 1. The enclosure (SolidWorks)
+I started from an existing enclosure, designed for another use, whose shape I liked. **I completely remodelled it** for this setup:
+- the locations of the **relay module** and of the **breadboard** (with its LED and resistor);
+- the **screw holes and insert housings**, placed according to the real position of each component;
+- the positioning of each component with constraints and dimensions in the assembly.
 
-## Français
-
-### Le besoin
-Projet personnel de **CPGE TSI** (juillet 2024), autour de l'énergie éolienne. L'idée : une petite éolienne entraîne une génératrice à aimants et bobine, un Arduino **mesure la tension produite**, et quand elle est suffisante il **ferme un relais** qui allume une LED. La LED montre que l'éolienne produit assez d'énergie. Tout le montage, carte, relais et breadboard, tient dans **un boîtier** conçu sous SolidWorks.
-
-### 1. Le boîtier (SolidWorks)
-Je suis parti d'un boîtier existant, conçu pour un autre usage, dont j'aimais la forme. **Je l'ai entièrement remodelé** pour ce montage :
-- les emplacements du **module relais** et de la **breadboard** (avec sa LED et sa résistance) ;
-- les **trous de vis et les logements d'inserts**, placés en fonction de la position réelle de chaque composant ;
-- la mise en position de chaque composant par des contraintes et des cotes dans l'assemblage.
-
-| Breadboard mise en place (84,73 × 63,72 mm) | Trous de vis et d'inserts |
+| Breadboard placed (84.73 × 63.72 mm) | Screw and insert holes |
 |---|---|
-| ![Placement de la breadboard](images/01-boitier-placement-breadboard.png) | ![Trous de vis et inserts](images/06-trous-vis-inserts.png) |
+| ![Breadboard placement](images/01-boitier-placement-breadboard.png) | ![Screw holes and inserts](images/06-trous-vis-inserts.png) |
 
-**Mise en position du module relais** : coté par rapport aux bords du boîtier (5,33 / 27,84 / 25,97 mm), avec son trou de fixation de Ø 3,04 mm aligné sur un insert.
+**Positioning of the relay module**: dimensioned from the edges of the enclosure (5.33 / 27.84 / 25.97 mm), with its Ø 3.04 mm mounting hole aligned with an insert.
 
 | | |
 |---|---|
-| ![Relais, mise en position 1](images/02-relais-mise-en-position-1.png) | ![Relais, mise en position 2](images/03-relais-mise-en-position-2.png) |
-| ![Relais, cotes 1](images/04-relais-cotes-1.png) | ![Relais, cotes 2](images/05-relais-cotes-2.png) |
+| ![Relay, positioning 1](images/02-relais-mise-en-position-1.png) | ![Relay, positioning 2](images/03-relais-mise-en-position-2.png) |
+| ![Relay, dimensions 1](images/04-relais-cotes-1.png) | ![Relay, dimensions 2](images/05-relais-cotes-2.png) |
 
-Le module relais, la breadboard, l'hélice et la mini-génératrice sont des **modèles 3D de composants du commerce**, utilisés pour vérifier l'encombrement. Le boîtier remodelé et l'assemblage sont mon travail.
+The relay module, the breadboard, the propeller and the mini generator are **3D models of off-the-shelf components**, used to check the space they take up. The remodelled enclosure and the assembly are my work.
 
-### 2. Le câblage et le fonctionnement prévus en 2024
+## 2. Wiring and operation planned in 2024
 
-| Schéma de principe | Composants | Algorigramme |
+| Block diagram | Components | Flowchart |
 |---|---|---|
-| ![Schéma électrique 2024](images/07-schema-electrique-2024.png) | ![Composants](images/08-composants-2024.png) | ![Algorigramme 2024](images/09-algorigramme-2024.png) |
+| ![2024 electrical diagram](images/07-schema-electrique-2024.png) | ![Components](images/08-composants-2024.png) | ![2024 flowchart](images/09-algorigramme-2024.png) |
 
-- **Génératrice** : sortie + sur **A0**, sortie − sur **GND**.
-- **Module relais 1 voie** : commandé par **D8**.
-- **LED rouge + résistance de 220 Ω** : branchée sur la sortie du relais.
-- **Condensateur** : facultatif.
+- **Generator**: + output on **A0**, − output on **GND**.
+- **1-channel relay module**: driven by **D8**.
+- **Red LED + 220 Ω resistor**: connected to the relay output.
+- **Capacitor**: optional.
 
-### 3. Le programme de 2024 : [`code/eolienne_2024`](code/eolienne_2024)
-Le programme lit A0 toutes les 100 ms, affiche la valeur sur le moniteur série et ferme le relais quand la lecture dépasse **100 sur 1023** (environ 0,5 V). C'est une logique simple et lisible, qui correspond à l'algorigramme.
+## 3. The 2024 program: [`code/eolienne_2024`](code/eolienne_2024)
+The program reads A0 every 100 ms, prints the value on the serial monitor and closes the relay when the reading exceeds **100 out of 1023** (about 0.5 V). It is simple, readable logic that matches the flowchart.
 
-### 4. Version 2026 : un programme et un câblage qui fonctionnent sur un vrai montage
-En reprenant le projet, j'ai relu le schéma et le code avec ce que je sais aujourd'hui, et j'ai **réécrit le programme** pour qu'il fonctionne avec une vraie génératrice : [`code/eolienne_2026`](code/eolienne_2026).
+## 4. 2026 version: a program and wiring that work on a real setup
+Coming back to the project, I reviewed the diagram and the code with what I know today, and I **rewrote the program** so that it works with a real generator: [`code/eolienne_2026`](code/eolienne_2026).
 
-![Câblage 2026](images/00-schema-cablage-2026.svg)
+![2026 wiring](images/00-schema-cablage-2026.svg)
 
 | Point | 2024 | 2026 |
 |---|---|---|
-| **Qui commande qui** | Le schéma fait passer le courant de la génératrice dans le relais pour « activer l'Arduino ». | La génératrice est **mesurée** par l'Arduino, et l'**Arduino commande le relais**. C'est déjà ce que fait le code de 2024 : le schéma est remis en accord avec lui. |
-| **Protection de l'entrée A0** | Génératrice en direct sur A0. Une génératrice à aimants produit une tension **alternative** : les alternances négatives et les pointes au-dessus de 5 V sortent des limites de l'entrée. | **Pont de diodes**, condensateur de 100 µF, **pont diviseur 33 kΩ / 10 kΩ** (jusqu'à environ 21 V mesurables) et **diode Zener 5,1 V** de protection. |
-| **Unité** | Valeur brute de 0 à 1023. | Conversion en **volts** (`× 5 / 1023 × 4,3`) et moyenne glissante sur 8 mesures. |
-| **Seuil** | Un seul seuil : le relais claque à chaque rafale. | **Hystérésis** : fermé au-dessus de 3,0 V, ouvert sous 2,5 V, et **2 s minimum** entre deux changements. |
-| **Boucle** | `delay(100)` | non bloquante (`millis()`), une mesure toutes les 50 ms |
-| **LED** | Sur la sortie NO du relais : il faut aussi relier **COM au +5 V**. | Câblage précisé, et la LED de la carte (D13) recopie l'état du relais. |
-| **Sortie série** | `Tension lue: 123` | CSV toutes les 500 ms (`t_ms,tension_V,moyenne_V,relais`), prêt à tracer |
+| **What drives what** | The diagram sends the generator current through the relay to "activate the Arduino". | The generator is **measured** by the Arduino, and the **Arduino drives the relay**. This is already what the 2024 code does: the diagram is brought back in line with it. |
+| **Protection of input A0** | Generator connected directly to A0. A magnet generator produces an **alternating** voltage: negative half-waves and peaks above 5 V are outside the input limits. | **Diode bridge**, 100 µF capacitor, **33 kΩ / 10 kΩ voltage divider** (up to about 21 V measurable) and a protective **5.1 V Zener diode**. |
+| **Unit** | Raw value from 0 to 1023. | Conversion to **volts** (`× 5 / 1023 × 4.3`) and moving average over 8 readings. |
+| **Threshold** | A single threshold: the relay clicks at every gust. | **Hysteresis**: closed above 3.0 V, open below 2.5 V, and **at least 2 s** between two changes. |
+| **Loop** | `delay(100)` | non-blocking (`millis()`), one reading every 50 ms |
+| **LED** | On the relay's NO output: **COM must also be connected to +5 V**. | Wiring clarified, and the on-board LED (D13) mirrors the relay state. |
+| **Serial output** | `Tension lue: 123` (voltage read) | CSV every 500 ms (`t_ms,tension_V,moyenne_V,relais`), ready to plot |
 
-Le détail des broches et des valeurs est dans [`docs/brochage.md`](docs/brochage.md).
+The pin mapping and the values are detailed in [`docs/brochage.md`](docs/brochage.md).
 
-### 5. Test : simulation des deux programmes
-Le script [`simulation/simulation.py`](simulation/simulation.py) fait tourner les deux logiques sur le **même vent**, pendant 2 minutes : 5 m/s en moyenne, avec des rafales, et une génératrice alternative. Les hypothèses sont écrites en tête du script : ce sont des valeurs de simulation, pas des mesures.
+## 5. Test: simulation of both programs
+The script [`simulation/simulation.py`](simulation/simulation.py) runs both logics on the **same wind**, for 2 minutes: 5 m/s on average, with gusts, and an alternating generator. The assumptions are written at the top of the script: they are simulation values, not measurements.
 
-![Simulation 2024 contre 2026](images/simulation-2024-2026.png)
+![Simulation 2024 versus 2026](images/simulation-2024-2026.png)
 
-| Résultat sur 120 s | 2024 | 2026 |
+| Result over 120 s | 2024 | 2026 |
 |---|---|---|
-| Commutations du relais | **608** (≈ 300 par minute) | **30** (15 par minute) |
-| Tension au-dessus de 5 V sur A0 | **7 %** du temps | jamais (pont diviseur et Zener) |
+| Relay switchings | **608** (≈ 300 per minute) | **30** (15 per minute) |
+| Voltage above 5 V on A0 | **7 %** of the time | never (voltage divider and Zener) |
 
-Avec une tension alternative lue toutes les 100 ms, la lecture tombe au hasard sur un sommet ou un creux de la sinusoïde, et le relais claque sans arrêt. Après redressement, lissage et hystérésis, il ne change d'état qu'avec les vraies variations du vent.
+With an alternating voltage read every 100 ms, the reading lands randomly on a peak or a trough of the sine wave, and the relay clicks constantly. After rectification, smoothing and hysteresis, it only changes state with the real variations of the wind.
 
-### 6. Ordre de grandeur : combien produit une petite éolienne ?
-La puissance récupérable vaut **P = ½·ρ·S·v³·Cₚ**. Exemple : une hélice de 20 cm de diamètre (S = 0,031 m²), un vent de 5 m/s et un rendement Cₚ ≈ 0,2 donnent **P ≈ 0,5 W**, avant les pertes de la génératrice. C'est largement assez pour une LED (environ 40 mW), mais pas pour alimenter l'Arduino et le relais (plus de 0,5 W à eux deux : environ 50 mA pour la carte et 70 mA pour la bobine du relais, sous 5 V). C'est pour ça que l'Arduino reste alimenté par l'USB, et que l'éolienne est **mesurée**, pas utilisée comme alimentation. Le vent compte au cube : à 10 m/s, on récupère 8 fois plus.
+## 6. Order of magnitude: how much does a small wind turbine produce?
+The recoverable power is **P = ½·ρ·S·v³·Cₚ**. Example: a 20 cm diameter propeller (S = 0.031 m²), a 5 m/s wind and an efficiency Cₚ ≈ 0.2 give **P ≈ 0.5 W**, before generator losses. That is more than enough for an LED (about 40 mW), but not to power the Arduino and the relay (over 0.5 W together: about 50 mA for the board and 70 mA for the relay coil, at 5 V). This is why the Arduino stays powered over USB, and why the turbine is **measured**, not used as a power supply. Wind speed counts cubed: at 10 m/s, you get 8 times more.
 
-### Contenu du dépôt
+## Repository content
 ```
-code/eolienne_2024/   programme de 2024, recopié à l'identique
-code/eolienne_2026/   programme réécrit : mesure protégée, volts, hystérésis, millis(), CSV
-simulation/           simulation.py : les deux programmes sur le même vent
-docs/brochage.md      broches, valeurs exactes, montage 2026
-images/               captures SolidWorks du boîtier, schémas et algorigramme de 2024, schéma 2026, simulation
+code/eolienne_2024/   2024 program, copied unchanged
+code/eolienne_2026/   rewritten program: protected measurement, volts, hysteresis, millis(), CSV
+simulation/           simulation.py: both programs on the same wind
+docs/brochage.md      pins, exact values, 2026 setup
+images/               SolidWorks screenshots of the enclosure, 2024 diagrams and flowchart, 2026 diagram, simulation
 ```
-Les fichiers SolidWorks ne sont pas publiés : le dépôt montre le travail par les captures.
-
----
-
-## English
-
-### Need
-Personal project in **CPGE TSI** (preparatory classes, July 2024) on wind energy. A small wind turbine drives a magnet-and-coil generator, an Arduino **measures the voltage** and **closes a relay** that lights an LED when there is enough power. Everything fits in an **enclosure designed in SolidWorks**.
-
-### Enclosure
-I started from an existing enclosure designed for another purpose and **fully remodelled it** for this build: locations for the relay module and the breadboard, **screw holes and insert bosses** placed from the actual position of each part, and every component located with mates and dimensions (see the screenshots above). The relay, breadboard, propeller and mini-generator are 3D models of off-the-shelf parts, used to check the fit.
-
-### 2024 program and 2026 rewrite
-The **2024 program** reads A0 every 100 ms and closes the relay on D8 above 100/1023 (about 0.5 V).
-
-The **2026 rewrite** makes it work with a real generator:
-- a bridge rectifier, a capacitor, a 33 k / 10 k divider and a 5.1 V Zener protect A0;
-- readings are converted to volts and averaged;
-- hysteresis (on above 3.0 V, off below 2.5 V) and a minimum of 2 s between switches;
-- a non-blocking loop with CSV output;
-- the wiring is clarified (relay COM to +5 V).
-
-### Test
-A simulation runs both programs on the same gusty wind for 120 s (assumptions listed in the script). The relay switches **608 times with the 2024 logic and 30 times with the 2026 logic**, and the 2024 wiring puts more than 5 V on A0 7 % of the time.
-
-### Order of magnitude
-P = ½·ρ·S·v³·Cₚ ≈ 0.5 W for a 20 cm rotor at 5 m/s. That is enough for an LED but not for the Arduino and relay, which is why the turbine is measured rather than used as the power supply.
+The SolidWorks files are not published: the repository shows the work through the screenshots.
